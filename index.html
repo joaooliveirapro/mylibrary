@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta charset="UTF-8">
-<title>Mi librería</title>
+<title>My Library</title>
 <style>
   :root{
     --bg:#f3eee5;
@@ -43,200 +43,6 @@
   .legend span{
     display:inline-block;
     margin:0 10px;
-  }
-
-  /* ---------- Tabs ---------- */
-  .tabs{
-    max-width:1150px;
-    margin:0 auto 20px;
-    display:flex;
-    justify-content:center;
-    gap:8px;
-  }
-  .tab-btn{
-    border:1px solid var(--border);
-    background:#fff;
-    color:var(--muted);
-    padding:8px 18px;
-    border-radius:999px;
-    font-size:0.95rem;
-    font-weight:600;
-    cursor:pointer;
-    transition:all .15s;
-  }
-  .tab-btn:hover{ border-color:var(--accent); color:var(--accent); }
-  .tab-btn.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
-  .view{ display:none; }
-  .view.active{ display:block; }
-
-  /* ---------- Table ---------- */
-  table{
-    width:100%;
-    max-width:1150px;
-    margin:0 auto;
-    border-collapse:collapse;
-    background:#fff;
-    box-shadow:0 2px 10px rgba(0,0,0,0.06);
-    border-radius:10px;
-    overflow:hidden;
-  }
-  th, td{
-    padding:12px 14px;
-    border-bottom:1px solid var(--border);
-    text-align:left;
-    font-size:1.2rem;
-    vertical-align:top;
-  }
-  th{
-    background:var(--accent);
-    color:#fff;
-    font-weight:600;
-    cursor:pointer;
-    user-select:none;
-    white-space:nowrap;
-    position:relative;
-  }
-  th:hover{ background:var(--accent-dark); }
-  th .arrow{
-    display:inline-block;
-    margin-left:6px;
-    opacity:0.5;
-    font-size:0.8rem;
-  }
-  th.sorted-asc .arrow,
-  th.sorted-desc .arrow{ opacity:1; }
-  td.author{
-    font-weight:600;
-    background:var(--accent-light);
-    border-right:2px solid var(--accent);
-  }
-  td.notas{
-    font-style:italic;
-    color:#444;
-    font-size:0.87rem;
-  }
-  td.status-leido{ color:#1a7f37; font-weight:600; }
-  td.status-leyendo{ color:#b8860b; font-weight:600; }
-  td.status-noleido{ color:var(--muted); }
-  tbody tr.group-start td{ border-top:2px solid var(--border); }
-  tbody tr:first-child td{ border-top:none; }
-
-  /* ---------- Gallery ---------- */
-  .gallery-wrap{ max-width:1150px; margin:0 auto; }
-  .author-group{ margin-bottom:34px; }
-  .author-heading{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin:0 0 14px;
-    padding-bottom:8px;
-    border-bottom:2px solid var(--accent);
-  }
-  .author-heading h2{
-    font-size:1.15rem;
-    margin:0;
-    color:var(--accent);
-  }
-  .author-heading .count{
-    font-size:0.85rem;
-    color:var(--muted);
-  }
-  .card-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(175px, 1fr));
-    gap:18px;
-  }
-  .book-card{
-    cursor:pointer;
-    background:#fff;
-    border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.08);
-    overflow:hidden;
-    transition:transform .15s, box-shadow .15s;
-    display:flex;
-    flex-direction:column;
-  }
-  .book-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 8px 18px rgba(0,0,0,0.14);
-  }
-  .book-card .cover{
-    width:100%;
-    aspect-ratio:2/3;
-    object-fit:cover;
-    background:var(--accent-light);
-    display:block;
-  }
-  .book-card .info{
-    padding:10px 12px 12px;
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-  }
-  .book-card .title{
-    font-size:0.92rem;
-    font-weight:600;
-    line-height:1.25;
-  }
-  .book-card .stars{
-    font-size:0.85rem;
-    color:#e8a83a;
-    letter-spacing:1px;
-  }
-  .book-card .stars.empty{ color:var(--muted); font-style:italic; font-size:0.75rem; letter-spacing:0; }
-  .book-card .status-badge{
-    align-self:flex-start;
-    font-size:0.7rem;
-    padding:2px 8px;
-    border-radius:999px;
-    background:var(--accent-light);
-    color:var(--accent);
-    font-weight:600;
-  }
-
-  /* ---------- A–Z scrollspy ---------- */
-  .az-nav{
-    display:none;
-    position:fixed;
-    right:14px;
-    top:50%;
-    transform:translateY(-50%);
-    flex-direction:column;
-    align-items:center;
-    gap:1px;
-    background:#fff;
-    padding:10px 5px;
-    border-radius:14px;
-    box-shadow:0 4px 16px rgba(0,0,0,0.12);
-    z-index:50;
-  }
-  .az-nav.visible{ display:flex; }
-  .az-nav button{
-    border:none;
-    background:none;
-    font-size:0.68rem;
-    line-height:1.5;
-    width:20px;
-    padding:0;
-    cursor:pointer;
-    color:var(--muted);
-    border-radius:4px;
-    font-weight:600;
-  }
-  .az-nav button:hover{ background:var(--accent-light); color:var(--accent); }
-  .az-nav button.disabled{
-    opacity:0.25;
-    cursor:default;
-    pointer-events:none;
-  }
-  .az-nav button.active{
-    background:var(--accent);
-    color:#fff;
-  }
-  @media (max-width: 700px){
-    .az-nav{ right:4px; padding:6px 3px; }
-    .az-nav button{ font-size:0.8rem; }
   }
 
   /* ---------- Library (front-facing cover grid) ---------- */
@@ -529,61 +335,30 @@
   .modal .modal-stars{ font-size:1.2rem; color:#e8a83a; margin-bottom:14px; letter-spacing:2px; }
   .modal .modal-review{ font-size:0.95rem; line-height:1.55; color:#333; }
   .modal .modal-review p{ margin:0 0 10px; }
-  .modal .modal-review:empty::before{ content:"Sin reseña todavía."; color:var(--muted); font-style:italic; }
+  .modal .modal-review:empty::before{ content:"No review yet."; color:var(--muted); font-style:italic; }
 </style>
 </head>
 <body>
 
-<h1>📚 Mi librería</h1>
+<h1>📚 My Library</h1>
 <p class="subtitle" id="subtitle"></p>
-<div class="tabs">
-  <button class="tab-btn active" data-view="library">Mí Librería</button>
-  <button class="tab-btn" data-view="gallery">Galería</button>
-  <button class="tab-btn" data-view="table">Tabla</button>
-</div>
-
-<!-- ============ TABLE VIEW ============ -->
-<div class="view" id="view-table">
-  <table id="bookTable">
-    <thead>
-      <tr>
-        <th data-field="autor" data-type="text">Autor<span class="arrow">⇕</span></th>
-        <th data-field="titulo" data-type="text">Título<span class="arrow">⇕</span></th>
-        <th data-field="estado" data-type="text">Estado<span class="arrow">⇕</span></th>
-        <th data-field="genero" data-type="text">Género<span class="arrow">⇕</span></th>
-        <th data-field="ano" data-type="number">Año<span class="arrow">⇕</span></th>
-        <th data-field="paginas" data-type="number">Págs.<span class="arrow">⇕</span></th>
-        <th data-field="tfdms" data-type="number">TF-DMS<span class="arrow">⇕</span></th>
-        <th data-field="notas" data-type="text">Notas<span class="arrow">⇕</span></th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
-</div>
-
-<!-- ============ GALLERY VIEW ============ -->
-<div class="view" id="view-gallery">
-  <div class="gallery-wrap" id="galleryWrap"></div>
-  <nav class="az-nav" id="azNav"></nav>
-</div>
-
-<!-- ============ LIBRARY VIEW (bookshelf) ============ -->
+<!-- ============ LIBRARY ============ -->
 <div class="view active" id="view-library">
   <div class="lib-wrap">
     <div class="lib-toolbar" id="libToolbar">
-      <input type="search" id="libSearch" placeholder="Buscar título o autor…" aria-label="Buscar título o autor">
-      <div class="seg" id="libStatus" role="group" aria-label="Estado">
-        <button type="button" data-status="all" class="active">Todos</button>
-        <button type="button" data-status="read">✅ Leídos</button>
-        <button type="button" data-status="unread">⏳ Por leer</button>
+      <input type="search" id="libSearch" placeholder="Search title or author…" aria-label="Search title or author">
+      <div class="seg" id="libStatus" role="group" aria-label="Status">
+        <button type="button" data-status="all" class="active">All</button>
+        <button type="button" data-status="read">✅ Read</button>
+        <button type="button" data-status="unread">⏳ To read</button>
       </div>
-      <select id="libCat" aria-label="Categoría"></select>
+      <select id="libCat" aria-label="Category"></select>
       <label class="tf-filter">TF-DMS
-        <select id="libTfMin" aria-label="TF-DMS desde"></select>
+        <select id="libTfMin" aria-label="TF-DMS from"></select>
         –
-        <select id="libTfMax" aria-label="TF-DMS hasta"></select>
+        <select id="libTfMax" aria-label="TF-DMS to"></select>
       </label>
-      <button type="button" class="lib-reset" id="libReset">Limpiar</button>
+      <button type="button" class="lib-reset" id="libReset">Clear</button>
       <span class="lib-count" id="libCount"></span>
     </div>
     <div id="libBody"></div>
@@ -604,9 +379,9 @@
 
 <script>
 /* =========================================================
-   DATOS — pega aquí tu array `books` (con la propiedad `img`
-   ya incluida en cada libro). Todo el código de abajo asume
-   que cada objeto puede tener:
+   DATA — paste your `books` array here (with the `img` property
+   already included in each book). All the code below assumes
+   each object can have:
      autor, titulo, estado ("✅"|"📖"|"⏳"), genero,
      ano, ano_texto (opcional), paginas, tfdms, notas, img
    ========================================================= */
@@ -614,22 +389,22 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Agustina Bazterrica",
-    "titulo": "Cadáver exquisito",
+    "titulo": "Tender Is the Flesh",
     "estado": "✅",
     "genero": "Horror",
     "ano": 2017,
-    "notas": "⭐⭐⭐⭐⭐ <p>Agustina logró incomodarme lo suficiente para tener que reposar el libro, con cierta frecuencia, y pensar en lo que estaba ocurriendo.</p><p>La ironía de celebrar una nueva vida con un asado de carne 'especial' de bebé. Lo más desconciertante que he leído.</p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>Agustina managed to make me uncomfortable enough that I had to put the book down, quite often, and think about what was happening.</p><p>The irony of celebrating a new life with a barbecue of 'special' baby meat. The most disconcerting thing I've ever read.</p>",
     "paginas": 192,
     "tfdms": 9
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Joël Dicker",
-    "titulo": "La verdad sobre el caso de Harry Quebert",
+    "titulo": "The Truth About the Harry Quebert Affair",
     "estado": "✅",
     "genero": "Thriller",
     "ano": 2012,
-    "notas": "⭐⭐ <p>El final llegó demasiado rápido, como si el escritor hubiera querido terminarlo lo antes posible, como si él mismo se hubiera aburrido de la historia.</p><p>Mucho suspense y intriga - a veces, incluso, con repeticiones interminables - para un desarrollo anémico e insatisfactorio.</p>",
+    "notas": "⭐⭐ <p>The ending came too fast, as if the writer wanted to finish it as soon as possible, as if he himself had gotten bored of the story.</p><p>Lots of suspense and intrigue - at times, even with endless repetitions - for an anemic and unsatisfying development.</p>",
     "paginas": 790,
     "tfdms": 2
   },
@@ -638,7 +413,7 @@ const books = [
     "autor": "Jacqueline Harpman",
     "titulo": "I who have never known men",
     "estado": "✅",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1995,
     "notas": "⭐⭐⭐⭐ <p>Incredibly sad - no answers, ever. She died without answers to her most mundane life questions: what happened and why? what was her name? where was she? - despite all her walking, perserverance and, at times, faith.</p><p>Luckily, she's now in peace, freed from questioning her own existence, while we - her readers, who have inherited her thoughts - have no option but to carry on and cope with the burden of unsatisfiable curiosity, as we walk poetically across the vast plain of time toward our own death.</p><p>As Dostoevsky put it: 'All this effort to die on a random Wednesday'.</p>",
     "paginas": 185,
@@ -647,9 +422,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Margaret Atwood",
-    "titulo": "El cuento de la criada",
+    "titulo": "The Handmaid's Tale",
     "estado": "✅",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1985,
     "notas": "⭐⭐⭐⭐",
     "paginas": 400,
@@ -658,11 +433,11 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Jack Ketchum",
-    "titulo": "La chica de al lado",
+    "titulo": "The Girl Next Door",
     "estado": "✅",
     "genero": "Horror",
     "ano": 1989,
-    "notas": "⭐⭐⭐⭐⭐ <p>Una historia que destruye el alma por su crueltad, veracidad y, al contrario de lo que escribe Jack, sin un final real a gusto.</p><p>Es posible, a través de este libro, conocer lo más macabro de la maldad humana y entender que hay injusticias que jamás serán corregidas.</p><p>Este libro nos regala mucho más de lo que se espera: la historia de Sylvia, por supuesto, pero también su dolor, su desesperación, su rabia e injusticia.</p><p>Al menos para mí, me resulta imposible, a cada oportunidad social que se me presente, no sentir la necesidad de exponer su historia, de contarla a alguien más. No porque crea que llegará alguna forma de justicia divina, sino porque anhelo que alguien más cargue con una pequeña parte del dolor que he heredado.</p><p>Q.E.P.D. S.L.</p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>A story that destroys the soul with its cruelty, its truthfulness and, contrary to what Jack writes, without a truly satisfying ending.</p><p>It's possible, through this book, to get to know the most macabre side of human evil and to understand that there are injustices that will never be corrected.</p><p>This book gives us much more than you'd expect: Sylvia's story, of course, but also her pain, her desperation, her rage and injustice.</p><p>At least for me, it's impossible, at every social opportunity that comes my way, not to feel the need to expose her story, to tell it to someone else. Not because I believe some form of divine justice will come, but because I long for someone else to carry a small part of the pain I've inherited.</p><p>R.I.P. S.L.</p>",
     "paginas": 290,
     "tfdms": 9
   },
@@ -680,9 +455,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Paul Pen",
-    "titulo": "El brillo de las luciérnagas",
+    "titulo": "The Light of the Fireflies",
     "estado": "✅",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2013,
     "notas": "⭐⭐⭐⭐",
     "paginas": 368,
@@ -693,42 +468,42 @@ const books = [
     "autor": "Alex Michaelides",
     "titulo": "The silent patient",
     "estado": "✅",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2019,
-    "notas": "⭐⭐⭐⭐⭐ <p>Increíble el <i>plot twist</i>, lo amé.</p><p>El desarrollo de los personajes, la constancia de la intriga y de su silencio, el puñetazo que fue descubrir la verdad. En suma, lo adictivo y chocante que fue leer esta historia.</p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>The <i>plot twist</i> was incredible, I loved it.</p><p>The character development, the constant intrigue and its silence, the punch in the gut that was discovering the truth. All in all, how addictive and shocking it was to read this story.</p>",
     "paginas": 336,
     "tfdms": 4
   },
   {
     "img": "https://placehold.co/200x320",
-    "autor": "Fiódor Dostoyevski",
-    "titulo": "Noches blancas",
+    "autor": "Fyodor Dostoevsky",
+    "titulo": "White Nights",
     "estado": "✅",
-    "genero": "Novela filosófica",
+    "genero": "Philosophical Novel",
     "ano": 1848,
-    "notas": "⭐⭐⭐⭐ <p>Fenomenal, corto pero intenso. Pobre solitario soñador, como empezó y terminó solo, a pesar de su condición de amar a su dichosa Nástenka.</p><p>La vida es así de compleja. En inglés se dice: <u>Ignorance is bliss; for what the heart can't know, it shan't feel it</u>. El soñador sí siente, mucho y es consciente de su soledad y del futuro que le espera.</p>",
+    "notas": "⭐⭐⭐⭐ <p>Phenomenal, short but intense. Poor lonely dreamer, how he began and ended alone, despite his condition of loving his blessed Nástenka.</p><p>Life is that complex. As the saying goes: <u>Ignorance is bliss; for what the heart can't know, it shan't feel it</u>. The dreamer does feel, a lot, and is aware of his loneliness and of the future that awaits him.</p>",
     "paginas": 96,
     "tfdms": 1
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Albert Camus",
-    "titulo": "El extranjero",
+    "titulo": "The Stranger",
     "estado": "✅",
-    "genero": "Novela filosófica",
+    "genero": "Philosophical Novel",
     "ano": 1942,
-    "notas": "⭐⭐⭐⭐ <p>Si algo aprendí al haber leído este libro, es que al llevarse la vida de una manera tan nihilista o desinteresada, uno termina perdiendo la cabeza.</p> <p>La farsa del juicio social, donde el crimen más severo es el de no reaccionar, de llevarse la vida como un absurdo sin sentido ni razón, y el más culpable el estoico que se resigna a crear o mantener ninguna apariencia, pese al muerto a cinco tiros.</p> <p>Una sociedad que no está lista, ni para la verdad, ni mucho menos para la ausencia de la mentira.</p>",
+    "notas": "⭐⭐⭐⭐ <p>If I learned anything from reading this book, it's that when you live life in such a nihilistic or disinterested way, you end up losing your mind.</p> <p>The farce of social judgment, where the most severe crime is not reacting, taking life as an absurdity without meaning or reason, and the most guilty is the stoic who resigns himself to creating or maintaining any appearance at all, despite the man dead from five shots.</p> <p>A society that is not ready, neither for the truth, nor much less for the absence of lies.</p>",
     "paginas": 119,
     "tfdms": 6
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Freida McFadden",
-    "titulo": "Nunca mientas",
+    "titulo": "Never Lie",
     "estado": "✅",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2022,
-    "notas": "⭐⭐⭐⭐️ <p>La primera mitad contiene demasiados <i>clichés</i> que me resultaron muy aburridos y obvios. A lo mejor es su estilo de escrita... espero que no! </p><p>La segunda mitad estuvo muy interesante. El giro dramático de los acontecimientos fue inesperado y de cierta manera aterrador.</p><p>Le regalo 4 estrellas pues, para mí, le faltó un poco más de originalidad en ciertos puntos: los <i>clichés</i> que todos usan, el motivo de la muerte de los amigos y del ex, el motivo por lo cual la Dra se quería encargar de E.J. - todo ello me pareció muy ordinario.</p><p>El final peca por lo mismo - viven felices para siempre, con dos muertos en el jardín que les abonan sus plantas.</p><p>Cuánto más pienso en ello, menos me gusta... dejémoslo así. Voy a por La Sirvienta.</p>",
+    "notas": "⭐⭐⭐⭐️ <p>The first half has too many <i>clichés</i> that I found very boring and obvious. Maybe it's her writing style... I hope not! </p><p>The second half was very interesting. The dramatic turn of events was unexpected and, in a way, terrifying.</p><p>I'm giving it 4 stars because, for me, it lacked a bit more originality in certain points: the <i>clichés</i> that everyone uses, the reason for the deaths of the friends and the ex, the reason why the Dr. wanted to take care of E.J. - all of it seemed very ordinary to me.</p><p>The ending sins in the same way - they live happily ever after, with two dead bodies in the garden fertilizing their plants.</p><p>The more I think about it, the less I like it... let's leave it at that. On to The Housemaid.</p>",
     "paginas": 352,
     "tfdms": 4
   },
@@ -737,18 +512,18 @@ const books = [
     "autor": "Pierre Lemaitre",
     "titulo": "Irène",
     "estado": "✅",
-    "genero": "Novela policíaca",
+    "genero": "Crime Novel",
     "ano": 2006,
-    "notas": "⭐⭐⭐⭐⭐ <p>Lo siento; le pido disculpas al autor por haber empezado el libro con expectativas distintas, pidiéndole y cobrándole algo que nunca me debía.</p><p>Me siento orgulloso por haber tenido coraje y constancia de leer. He tenido fe que el autor haría justicia a las advertencias que me han brindado y que me llevaron a coger su libro.</p><p>Superó todas mis expectativas del <i>plot twist</i>, de tal manera que veo en mi reacción de repudio y horror al terminarlo de leer, la ironía de mi constancia y fe.</p><p>Lo único que me queda por preguntar es: ¿por qué me hago esto? 🫠</p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>I'm sorry; I apologize to the author for starting the book with different expectations, asking of him and charging him for something he never owed me.</p><p>I feel proud to have had the courage and perseverance to read it. I had faith that the author would live up to the warnings I was given that led me to pick up his book.</p><p>It exceeded all my expectations of the <i>plot twist</i>, so much so that I see in my reaction of repulsion and horror upon finishing it the irony of my perseverance and faith.</p><p>The only thing left for me to ask is: why do I do this to myself? 🫠</p>",
     "paginas": 430,
     "tfdms": 7
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Margaret Atwood",
-    "titulo": "Los testamentos",
+    "titulo": "The Testaments",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 2019,
     "notas": "",
     "paginas": 419,
@@ -759,7 +534,7 @@ const books = [
     "autor": "John Steinbeck",
     "titulo": "Of mice and men",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 1937,
     "notas": "",
     "paginas": 112,
@@ -767,10 +542,10 @@ const books = [
   },
   {
     "img": "https://placehold.co/200x320",
-    "autor": "Fiódor Dostoyevski",
+    "autor": "Fyodor Dostoevsky",
     "titulo": "The brothers Karamazov",
     "estado": "⏳",
-    "genero": "Ficción psicológica",
+    "genero": "Psychological Fiction",
     "ano": 1880,
     "notas": "",
     "paginas": 1130,
@@ -778,12 +553,12 @@ const books = [
   },
   {
     "img": "https://placehold.co/200x320",
-    "autor": "Marco Aurelio",
-    "titulo": "Meditaciones",
+    "autor": "Marcus Aurelius",
+    "titulo": "Meditations",
     "estado": "⏳",
-    "genero": "Filosofía / Ensayo",
+    "genero": "Philosophy / Essay",
     "ano": 180,
-    "ano_texto": "~180 d.C.",
+    "ano_texto": "~180 AD",
     "notas": "",
     "paginas": 254,
     "tfdms": 0
@@ -793,7 +568,7 @@ const books = [
     "autor": "Monica Arya",
     "titulo": "The favorite girl",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2024,
     "notas": "",
     "paginas": 320,
@@ -804,7 +579,7 @@ const books = [
     "autor": "Lucinda Berry",
     "titulo": "The perfect child",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2019,
     "notas": "",
     "paginas": 352,
@@ -826,29 +601,29 @@ const books = [
     "autor": "Ray Bradbury",
     "titulo": "Fahrenheit 451",
     "estado": "✅",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1953,
-    "notas": "⭐⭐⭐⭐ <p>Profundamente épico e intemporal. Con el paso de los años, se ha convertido, al igual que muchas otras obras de su categoría, en un recordatorio y una firme defensa de la libertad de aprender.</p><p>Es importante leer todo lo posible: todos los libros, todos los puntos de vista y todas las ideas. Al igual que el legado de una persona, las ideas no mueren mientras permanezcan en la memoria de, al menos, una persona más.</p><p>La escritura siembra las ideas; leer es la cosecha.</p>",
+    "notas": "⭐⭐⭐⭐ <p>Profoundly epic and timeless. Over the years, like many other works of its kind, it has become a reminder and a firm defense of the freedom to learn.</p><p>It's important to read as much as possible: all the books, all the points of view and all the ideas. Like a person's legacy, ideas don't die as long as they remain in the memory of at least one more person.</p><p>Writing sows the ideas; reading is the harvest.</p>",
     "paginas": 158,
     "tfdms": 0
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Anthony Burgess",
-    "titulo": "La naranja mecánica",
+    "titulo": "A Clockwork Orange",
     "estado": "✅",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1962,
-    "notas": "⭐ <p>No he podido terminarlo. Lo veo muy aburrido, debido a jerga que el autor creó y usa en cada y todas las frases.</p>",
+    "notas": "⭐ <p>I couldn't finish it. I find it very boring, because of the slang the author created and uses in each and every sentence.</p>",
     "paginas": 192,
     "tfdms": 8
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Charles Bukowski",
-    "titulo": "La senda del perdedor",
+    "titulo": "Ham on Rye",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 1982,
     "notas": "",
     "paginas": 243,
@@ -859,7 +634,7 @@ const books = [
     "autor": "Rodrigo Guedes de Carvalho",
     "titulo": "Matarás um culpado e dois inocentes",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 2024,
     "notas": "",
     "paginas": 280,
@@ -870,7 +645,7 @@ const books = [
     "autor": "Philip K. Dick",
     "titulo": "The man in the high castle",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1962,
     "notas": "",
     "paginas": 259,
@@ -881,7 +656,7 @@ const books = [
     "autor": "Joël Dicker",
     "titulo": "Un animal sauvage",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2024,
     "notas": "",
     "paginas": 336,
@@ -889,10 +664,10 @@ const books = [
   },
   {
     "img": "https://placehold.co/200x320",
-    "autor": "Fiódor Dostoyevski",
-    "titulo": "Crimen y castigo",
+    "autor": "Fyodor Dostoevsky",
+    "titulo": "Crime and Punishment",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 1866,
     "notas": "",
     "paginas": 545,
@@ -903,7 +678,7 @@ const books = [
     "autor": "Sara Ennis",
     "titulo": "Little doves",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2022,
     "notas": "",
     "paginas": 310,
@@ -925,29 +700,29 @@ const books = [
     "autor": "Patric Gagne",
     "titulo": "Sociopath: a memoir",
     "estado": "✅",
-    "genero": "Filosofía / Ensayo",
+    "genero": "Philosophy / Essay",
     "ano": 2024,
-    "notas": "⭐⭐⭐ <p>Interesante, en lo que uno puede llamarle interesante al psicopatismo.</p>",
+    "notas": "⭐⭐⭐ <p>Interesting, as far as one can call psychopathy interesting.</p>",
     "paginas": 352,
     "tfdms": 4
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Eduardo Galeano",
-    "titulo": "El libro de los abrazos",
+    "titulo": "The Book of Embraces",
     "estado": "✅",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 1989,
-    "notas": "⭐⭐⭐ <p>Recomendado por Beatriz, en un momento más oscuro de mi vida. Gracias Dra.</p>",
+    "notas": "⭐⭐⭐ <p>Recommended by Beatriz, at a darker moment of my life. Thank you, Dr.</p>",
     "paginas": 270,
     "tfdms": 1
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Gabriel García Márquez",
-    "titulo": "Cien años de soledad",
+    "titulo": "One Hundred Years of Solitude",
     "estado": "⏳",
-    "genero": "Realismo mágico",
+    "genero": "Magical Realism",
     "ano": 1967,
     "notas": "",
     "paginas": 432,
@@ -958,7 +733,7 @@ const books = [
     "autor": "William Gibson",
     "titulo": "Neuromancer",
     "estado": "⏳",
-    "genero": "Ciencia ficción",
+    "genero": "Science Fiction",
     "ano": 1984,
     "notas": "",
     "paginas": 271,
@@ -969,7 +744,7 @@ const books = [
     "autor": "William Gibson",
     "titulo": "Count Zero",
     "estado": "⏳",
-    "genero": "Ciencia ficción",
+    "genero": "Science Fiction",
     "ano": 1986,
     "notas": "",
     "paginas": 246,
@@ -980,7 +755,7 @@ const books = [
     "autor": "William Gibson",
     "titulo": "Burning Chrome",
     "estado": "⏳",
-    "genero": "Ciencia ficción",
+    "genero": "Science Fiction",
     "ano": 1986,
     "notas": "",
     "paginas": 213,
@@ -991,7 +766,7 @@ const books = [
     "autor": "William Gibson",
     "titulo": "Mona Lisa Overdrive",
     "estado": "⏳",
-    "genero": "Ciencia ficción",
+    "genero": "Science Fiction",
     "ano": 1988,
     "notas": "",
     "paginas": 308,
@@ -1002,7 +777,7 @@ const books = [
     "autor": "Hermann Hesse",
     "titulo": "Siddhartha",
     "estado": "⏳",
-    "genero": "Novela filosófica",
+    "genero": "Philosophical Novel",
     "ano": 1922,
     "notas": "",
     "paginas": 152,
@@ -1022,9 +797,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Catherine Ryan Howard",
-    "titulo": "El hombre nada",
+    "titulo": "The Nothing Man",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2023,
     "notas": "",
     "paginas": 320,
@@ -1033,11 +808,11 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Henry James",
-    "titulo": "Otra vuelta de tuerca",
+    "titulo": "The Turn of the Screw",
     "estado": "✅",
     "genero": "Horror",
     "ano": 1898,
-    "notas": "⭐⭐⭐ <p>Los fantasmas nunca fueron lo mío.</p>",
+    "notas": "⭐⭐⭐ <p>Ghosts were never my thing.</p>",
     "paginas": 200,
     "tfdms": 5
   },
@@ -1046,7 +821,7 @@ const books = [
     "autor": "Lisa Jewell",
     "titulo": "Then she was gone",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2017,
     "notas": "",
     "paginas": 357,
@@ -1055,7 +830,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Stephen King",
-    "titulo": "El cementerio de animales",
+    "titulo": "Pet Sematary",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 1983,
@@ -1068,7 +843,7 @@ const books = [
     "autor": "Pierre Lemaitre",
     "titulo": "Alex",
     "estado": "⏳",
-    "genero": "Novela policíaca",
+    "genero": "Crime Novel",
     "ano": 2011,
     "notas": "",
     "paginas": 340,
@@ -1079,7 +854,7 @@ const books = [
     "autor": "Pierre Lemaitre",
     "titulo": "Rosy & John",
     "estado": "⏳",
-    "genero": "Novela policíaca",
+    "genero": "Crime Novel",
     "ano": 2011,
     "notas": "",
     "paginas": 80,
@@ -1090,7 +865,7 @@ const books = [
     "autor": "Pierre Lemaitre",
     "titulo": "Camille",
     "estado": "⏳",
-    "genero": "Novela policíaca",
+    "genero": "Crime Novel",
     "ano": 2012,
     "notas": "",
     "paginas": 320,
@@ -1099,20 +874,20 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Pierre Lemaitre",
-    "titulo": "Trois jours et une vie",
+    "titulo": "Three Days and a Life",
     "estado": "⏳",
     "genero": "Thriller",
     "ano": 2016,
-    "notas": "En francés",
+    "notas": "In French",
     "paginas": 218,
     "tfdms": 6
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "Liu Cixin",
-    "titulo": "El problema de los tres cuerpos",
+    "titulo": "The Three-Body Problem",
     "estado": "⏳",
-    "genero": "Ciencia ficción",
+    "genero": "Science Fiction",
     "ano": 2008,
     "notas": "",
     "paginas": 400,
@@ -1121,9 +896,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Cormac McCarthy",
-    "titulo": "La carretera",
+    "titulo": "The Road",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 2006,
     "notas": "",
     "paginas": 209,
@@ -1134,7 +909,7 @@ const books = [
     "autor": "Freida McFadden",
     "titulo": "The housemaid",
     "estado": "✅",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2022,
     "notas": "⭐⭐⭐⭐<p>4 stars for the adictive it was, mostly due to small chapters and the feeling of “just one more chapter” throughout my reading.</p><p> I also enjoyed the overall story - it was simple and easy to picture and thus very easy to connect emotionally to characters. Although it may be ranked a 4 in my TF-DMS category and I knew a priori that the book didn’t have much transgressive fiction or horror, I confess I was expecting a bigger twist somewhere in the story.</p><p> I didn’t feel like there was enough shock when I discovered he was the psychopath, nor was it clear why his mother treated him that way either, which the book alludes at being the cause of his behaviour. Nonetheless, a solid 4, very entertaining but predictable and anemic when it comes to the shock and horror.</p>  <p>Even though I didn’t like “Never lie”, I was considerably more shocked with that plot twist (PA)TRICIA! </p>",
     "paginas": 336,
@@ -1145,7 +920,7 @@ const books = [
     "autor": "Haruki Murakami",
     "titulo": "Kafka on the shore",
     "estado": "⏳",
-    "genero": "Realismo mágico",
+    "genero": "Magical Realism",
     "ano": 2002,
     "notas": "",
     "paginas": 505,
@@ -1156,7 +931,7 @@ const books = [
     "autor": "B.A. Paris",
     "titulo": "Behind closed doors",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2016,
     "notas": "",
     "paginas": 294,
@@ -1165,9 +940,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Massimo Pigliucci",
-    "titulo": "Cómo ser un estoico",
+    "titulo": "How to Be a Stoic",
     "estado": "⏳",
-    "genero": "Filosofía / Ensayo",
+    "genero": "Philosophy / Essay",
     "ano": 2017,
     "notas": "",
     "paginas": 272,
@@ -1187,9 +962,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Dolores Reyes",
-    "titulo": "Cometierra",
+    "titulo": "Eartheater",
     "estado": "⏳",
-    "genero": "Realismo mágico",
+    "genero": "Magical Realism",
     "ano": 2019,
     "notas": "",
     "paginas": 128,
@@ -1200,7 +975,7 @@ const books = [
     "autor": "Pablo Rivero",
     "titulo": "La cría",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2022,
     "notas": "",
     "paginas": 288,
@@ -1213,7 +988,7 @@ const books = [
     "estado": "✅",
     "genero": "Thriller",
     "ano": 2025,
-    "notas": "⭐⭐⭐ <p>Por más que me guste JRS, en este libro se extendió bastante, lo que llevó a que el líbro se tornara repetitivo en partes. Mucho thriller y suspense, pero poca acción.</p>",
+    "notas": "⭐⭐⭐ <p>As much as I like JRS, in this book he stretched it out quite a lot, which made the book become repetitive in parts. Lots of thriller and suspense, but little action.</p>",
     "paginas": 400,
     "tfdms": 2
   },
@@ -1233,7 +1008,7 @@ const books = [
     "autor": "Riley Sager",
     "titulo": "The only one left",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2023,
     "notas": "",
     "paginas": 384,
@@ -1244,7 +1019,7 @@ const books = [
     "autor": "Riley Sager",
     "titulo": "Middle of the night",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2024,
     "notas": "",
     "paginas": 352,
@@ -1253,9 +1028,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Neal Shusterman",
-    "titulo": "Siega",
+    "titulo": "Scythe",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 2016,
     "notas": "",
     "paginas": 470,
@@ -1264,7 +1039,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Karin Slaughter",
-    "titulo": "Flores Cortadas (EN: Pretty girls)",
+    "titulo": "Pretty Girls",
     "estado": "⏳",
     "genero": "Thriller",
     "ano": 2015,
@@ -1275,11 +1050,11 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Sun Tzu",
-    "titulo": "El arte de la guerra",
+    "titulo": "The Art of War",
     "estado": "⏳",
-    "genero": "Filosofía / Ensayo",
+    "genero": "Philosophy / Essay",
     "ano": -500,
-    "ano_texto": "~siglo V a.C.",
+    "ano_texto": "~5th century BC",
     "notas": "",
     "paginas": 460,
     "tfdms": 0
@@ -1289,7 +1064,7 @@ const books = [
     "autor": "Winston Thomas",
     "titulo": "Darker than fiction",
     "estado": "⏳",
-    "genero": "No ficción",
+    "genero": "Non-Fiction",
     "ano": 2025,
     "notas": "",
     "paginas": 304,
@@ -1297,21 +1072,21 @@ const books = [
   },
   {
     "img": "https://placehold.co/200x320",
-    "autor": "Lev Tolstói",
-    "titulo": "La muerte de Iván Ilich",
+    "autor": "Leo Tolstoy",
+    "titulo": "The Death of Ivan Ilyich",
     "estado": "✅",
-    "genero": "Novela filosófica",
+    "genero": "Philosophical Novel",
     "ano": 1886,
-    "notas": "⭐⭐⭐⭐⭐ <p>¿Qué significa haber vivido <i>comme il faut?</i> ¿Dedicarse a la familia? ¿Al trabajo? ¿A otra cosa? ¿A qué exactamente? ¿Y por qué hay que vivir bien? Más importante que el qué significa haber logrado vivir plenamente, está el porqué, si no se puede llevar al final. </p><p>¿Merece la pena perder el tiempo finito que nos resta en crear, mantener y normalizar la apariencia de la vida buena, si solo sirve para los que quedan y no nos conocen profundamente? La familia sabe toda la verdad, los amigos cercanos la adivinan, los enemigos ruegan por ella, y al final uno se muere y nada importa. </p><p>La muerte tiene vida corta. Irónicamente, cuando nos morimos, la muerte termina — no empieza. Los muertos se la llevan consigo como si fuera el trofeo de haber vivido, pese a haberlo hecho mal o bien</p><p><i>La muerte ha terminado — ya no existe.</i></p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>What does it mean to have lived <i>comme il faut?</i> Devoting yourself to family? To work? To something else? To what exactly? And why must one live well? More important than what it means to have managed to live fully is the why, if it can't be carried through to the end. </p><p>Is it worth wasting the finite time we have left creating, maintaining and normalizing the appearance of the good life, if it only serves those who remain and don't know us deeply? The family knows the whole truth, close friends guess it, enemies beg for it, and in the end one dies and nothing matters. </p><p>Death has a short life. Ironically, when we die, death ends — it doesn't begin. The dead take it with them as if it were the trophy of having lived, whether they did it badly or well</p><p><i>Death is over — it no longer exists.</i></p>",
     "paginas": 128,
     "tfdms": 5
   },
   {
     "img": "https://placehold.co/200x320",
     "autor": "John Kennedy Toole",
-    "titulo": "La conjura de los necios",
+    "titulo": "A Confederacy of Dunces",
     "estado": "⏳",
-    "genero": "Comedia satírica",
+    "genero": "Satirical Comedy",
     "ano": 1980,
     "notas": "",
     "paginas": 405,
@@ -1333,7 +1108,7 @@ const books = [
     "autor": "Hanya Yanagihara",
     "titulo": "A little life",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 2015,
     "notas": "",
     "paginas": 720,
@@ -1344,9 +1119,9 @@ const books = [
     "autor": "Yevgeny Zamyatin",
     "titulo": "We",
     "estado": "✅",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1924,
-    "notas": "⭐⭐⭐⭐⭐ <p>Un clásico, sin duda. Pero más que eso, una advertencia intemporal.</p><p>Si sirvió de inspiración para Orwell, que nos advirtió sobre el socialismo Inglés, entonces es que es sumamente importante.</p>",
+    "notas": "⭐⭐⭐⭐⭐ <p>A classic, without a doubt. But more than that, a timeless warning.</p><p>If it served as inspiration for Orwell, who warned us about English socialism, then it must be extremely important.</p>",
     "paginas": 232,
     "tfdms": 7
   },
@@ -1355,7 +1130,7 @@ const books = [
     "autor": "Gillian Flynn",
     "titulo": "Gone Girl",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2012,
     "notas": "",
     "paginas": 422,
@@ -1366,7 +1141,7 @@ const books = [
     "autor": "Gillian Flynn",
     "titulo": "Sharp Objects",
     "estado": "⏳",
-    "genero": "Thriller psicológico / Horror",
+    "genero": "Psychological Thriller / Horror",
     "ano": 2006,
     "notas": "",
     "paginas": 254,
@@ -1375,7 +1150,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Jack Ketchum",
-    "titulo": "Temporada baja",
+    "titulo": "Off Season",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 1980,
@@ -1397,7 +1172,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Lionel Shriver",
-    "titulo": "Tenemos que hablar de Kevin",
+    "titulo": "We Need to Talk About Kevin",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 2003,
@@ -1410,7 +1185,7 @@ const books = [
     "autor": "Sarah Pinborough",
     "titulo": "Behind Her Eyes",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2017,
     "notas": "",
     "paginas": 336,
@@ -1421,7 +1196,7 @@ const books = [
     "autor": "Colleen Hoover",
     "titulo": "Verity",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 2018,
     "notas": "",
     "paginas": 336,
@@ -1441,7 +1216,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Patrick Süskind",
-    "titulo": "El perfume",
+    "titulo": "Perfume",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 1985,
@@ -1454,7 +1229,7 @@ const books = [
     "autor": "John Fowles",
     "titulo": "The Collector",
     "estado": "⏳",
-    "genero": "Thriller psicológico",
+    "genero": "Psychological Thriller",
     "ano": 1963,
     "notas": "",
     "paginas": 283,
@@ -1465,7 +1240,7 @@ const books = [
     "autor": "Truman Capote",
     "titulo": "In Cold Blood",
     "estado": "⏳",
-    "genero": "No ficción",
+    "genero": "Non-Fiction",
     "ano": 1966,
     "notas": "",
     "paginas": 343,
@@ -1485,9 +1260,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Han Kang",
-    "titulo": "La vegetariana",
+    "titulo": "The Vegetarian",
     "estado": "⏳",
-    "genero": "Novela literaria / Drama",
+    "genero": "Literary Fiction / Drama",
     "ano": 2007,
     "paginas": 188,
     "notas": "",
@@ -1507,9 +1282,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Ryu Murakami",
-    "titulo": "Pírcing",
+    "titulo": "Piercing",
     "estado": "⏳",
-    "genero": "Horror psicológico",
+    "genero": "Psychological Horror",
     "ano": 1994,
     "paginas": 192,
     "notas": "",
@@ -1518,9 +1293,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "William Golding",
-    "titulo": "El señor de las moscas",
+    "titulo": "Lord of the Flies",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1954,
     "paginas": 225,
     "notas": "",
@@ -1529,9 +1304,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Ryu Murakami",
-    "titulo": "Sopa de miso",
+    "titulo": "In the Miso Soup",
     "estado": "⏳",
-    "genero": "Horror psicológico",
+    "genero": "Psychological Horror",
     "ano": 1997,
     "paginas": 192,
     "notas": "",
@@ -1540,7 +1315,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Angela Carter",
-    "titulo": "La cámara sangrienta",
+    "titulo": "The Bloody Chamber",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 1979,
@@ -1551,7 +1326,7 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Cormac McCarthy",
-    "titulo": "Meridiano de sangre",
+    "titulo": "Blood Meridian",
     "estado": "⏳",
     "genero": "Horror",
     "ano": 1985,
@@ -1562,9 +1337,9 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "Kazuo Ishiguro",
-    "titulo": "Nunca me abandones",
+    "titulo": "Never Let Me Go",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 2005,
     "paginas": 288,
     "notas": "",
@@ -1573,16 +1348,16 @@ const books = [
   {
     "img": "https://placehold.co/200x320",
     "autor": "José Saramago",
-    "titulo": "Ensayo sobre la ceguera",
+    "titulo": "Blindness",
     "estado": "⏳",
-    "genero": "Distopía",
+    "genero": "Dystopia",
     "ano": 1995,
     "paginas": 310,
     "notas": "",
     "tfdms": 8
   },
 
-  /* ---------- Nuevos (sin año / págs. / TF-DMS todavía) ---------- */
+  /* ---------- New additions (no year / pages / TF-DMS yet) ---------- */
 
   /* Horror */
   { "img": "https://placehold.co/200x320", "autor": "Agustina Bazterrica", "titulo": "The Unworthy", "estado": "⏳", "genero": "Horror", "notas": "" },
@@ -1593,18 +1368,18 @@ const books = [
   { "img": "https://placehold.co/200x320", "autor": "Josh Malerman", "titulo": "Bird box", "estado": "⏳", "genero": "Horror", "notas": "" },
   { "img": "https://placehold.co/200x320", "autor": "Tananarive Due", "titulo": "The reformatory", "estado": "⏳", "genero": "Horror", "notas": "" },
 
-  /* Thriller psicológico */
-  { "img": "https://placehold.co/200x320", "autor": "Freida McFadden", "titulo": "The boyfriend", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Mesha Mesh", "titulo": "The birthday girl", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Jennifer Hillier", "titulo": "Little secrets", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Jennifer Hillier", "titulo": "Jar of hearts", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Bryn Greenwood", "titulo": "Nobody knows you're here", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Maars", "titulo": "The good Samaritan", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "R.J. Law", "titulo": "The butcher's wife", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "R.J. Law", "titulo": "Lies and bones", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Kill for me kill for you", "estado": "⏳", "genero": "Thriller psicológico", "notas": "" },
+  /* Psychological Thriller */
+  { "img": "https://placehold.co/200x320", "autor": "Freida McFadden", "titulo": "The boyfriend", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Mesha Mesh", "titulo": "The birthday girl", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Jennifer Hillier", "titulo": "Little secrets", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Jennifer Hillier", "titulo": "Jar of hearts", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Bryn Greenwood", "titulo": "Nobody knows you're here", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Maars", "titulo": "The good Samaritan", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "R.J. Law", "titulo": "The butcher's wife", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "R.J. Law", "titulo": "Lies and bones", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Kill for me kill for you", "estado": "⏳", "genero": "Psychological Thriller", "notas": "" },
 
-  /* Thriller / crimen */
+  /* Thriller / Crime */
   { "img": "https://placehold.co/200x320", "autor": "Karin Slaughter", "titulo": "The kept woman", "estado": "⏳", "genero": "Thriller", "notas": "" },
   { "img": "https://placehold.co/200x320", "autor": "Jo Nesbø", "titulo": "The snowman", "estado": "⏳", "genero": "Thriller", "notas": "" },
   { "img": "https://placehold.co/200x320", "autor": "Charlie Donlea", "titulo": "Guess again", "estado": "⏳", "genero": "Thriller", "notas": "" },
@@ -1612,97 +1387,82 @@ const books = [
   { "img": "https://placehold.co/200x320", "autor": "Dot Hutchison", "titulo": "The butterfly garden", "estado": "⏳", "genero": "Thriller", "notas": "" },
   { "img": "https://placehold.co/200x320", "autor": "José Rodrigues dos Santos", "titulo": "O palácio das lágrimas", "estado": "⏳", "genero": "Thriller", "notas": "" },
 
-  /* Novela policíaca (japonesa) */
-  { "img": "https://placehold.co/200x320", "autor": "Masako Togawa", "titulo": "The lady killer", "estado": "⏳", "genero": "Novela policíaca", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Kaoru Takamura", "titulo": "Lady Joker", "estado": "⏳", "genero": "Novela policíaca", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Soji Shimada", "titulo": "Murder in the crooked house", "estado": "⏳", "genero": "Novela policíaca", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Seishi Yokomizo", "titulo": "The Honjin murders", "estado": "⏳", "genero": "Novela policíaca", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Yukito Ayatsuji", "titulo": "The Decagon House murders", "estado": "⏳", "genero": "Novela policíaca", "notas": "" },
+  /* Crime Novel (Japanese) */
+  { "img": "https://placehold.co/200x320", "autor": "Masako Togawa", "titulo": "The lady killer", "estado": "⏳", "genero": "Crime Novel", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Kaoru Takamura", "titulo": "Lady Joker", "estado": "⏳", "genero": "Crime Novel", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Soji Shimada", "titulo": "Murder in the crooked house", "estado": "⏳", "genero": "Crime Novel", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Seishi Yokomizo", "titulo": "The Honjin murders", "estado": "⏳", "genero": "Crime Novel", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Yukito Ayatsuji", "titulo": "The Decagon House murders", "estado": "⏳", "genero": "Crime Novel", "notas": "" },
 
-  /* Noir sureño */
-  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "King of ashes", "estado": "⏳", "genero": "Noir sureño", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "Blacktop wasteland", "estado": "⏳", "genero": "Noir sureño", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "Razorblade tears", "estado": "⏳", "genero": "Noir sureño", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "All the sinners bleed", "estado": "⏳", "genero": "Noir sureño", "notas": "" },
+  /* Southern Noir */
+  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "King of ashes", "estado": "⏳", "genero": "Southern Noir", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "Blacktop wasteland", "estado": "⏳", "genero": "Southern Noir", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "Razorblade tears", "estado": "⏳", "genero": "Southern Noir", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "S.A. Cosby", "titulo": "All the sinners bleed", "estado": "⏳", "genero": "Southern Noir", "notas": "" },
 
-  /* Distopía */
-  { "img": "https://placehold.co/200x320", "autor": "Yoko Ogawa", "titulo": "The memory police", "estado": "⏳", "genero": "Distopía", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Fernanda Trías", "titulo": "Pink slime", "estado": "⏳", "genero": "Distopía", "notas": "" },
+  /* Dystopia */
+  { "img": "https://placehold.co/200x320", "autor": "Yoko Ogawa", "titulo": "The memory police", "estado": "⏳", "genero": "Dystopia", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Fernanda Trías", "titulo": "Pink slime", "estado": "⏳", "genero": "Dystopia", "notas": "" },
 
-  /* Novela literaria / Drama */
-  { "img": "https://placehold.co/200x320", "autor": "Charlotte McConaghy", "titulo": "Migrations", "estado": "⏳", "genero": "Novela literaria / Drama", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Charlotte McConaghy", "titulo": "Wild dark shore", "estado": "⏳", "genero": "Novela literaria / Drama", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Emma Sloley", "titulo": "The island of last things", "estado": "⏳", "genero": "Novela literaria / Drama", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Benjamín Labatut", "titulo": "When we ceased to understand the world", "estado": "⏳", "genero": "Novela literaria / Drama", "notas": "" },
+  /* Literary Fiction / Drama */
+  { "img": "https://placehold.co/200x320", "autor": "Charlotte McConaghy", "titulo": "Migrations", "estado": "⏳", "genero": "Literary Fiction / Drama", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Charlotte McConaghy", "titulo": "Wild dark shore", "estado": "⏳", "genero": "Literary Fiction / Drama", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Emma Sloley", "titulo": "The island of last things", "estado": "⏳", "genero": "Literary Fiction / Drama", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Benjamín Labatut", "titulo": "When we ceased to understand the world", "estado": "⏳", "genero": "Literary Fiction / Drama", "notas": "" },
 
-  /* No ficción */
-  { "img": "https://placehold.co/200x320", "autor": "Mary Roach", "titulo": "Stiff", "estado": "⏳", "genero": "No ficción", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Kate Moore", "titulo": "The radium girls", "estado": "⏳", "genero": "No ficción", "notas": "" },
+  /* Non-Fiction */
+  { "img": "https://placehold.co/200x320", "autor": "Mary Roach", "titulo": "Stiff", "estado": "⏳", "genero": "Non-Fiction", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Kate Moore", "titulo": "The radium girls", "estado": "⏳", "genero": "Non-Fiction", "notas": "" },
 
-  /* Psicología / Desarrollo personal */
-  { "img": "https://placehold.co/200x320", "autor": "Peter Hollins", "titulo": "Neuro-discipline", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Darius Foroux", "titulo": "Focus on what matters", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Joseph Nguyen", "titulo": "Don't believe everything you think", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Control your emotions", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Mental models", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Take nothing personally", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "The art of being alone", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Morgan Housel", "titulo": "The psychology of money", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Maxwell Maltz", "titulo": "Psycho-cybernetics", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Robert Greene", "titulo": "The laws of human nature", "estado": "⏳", "genero": "Psicología / Desarrollo personal", "notas": "" },
+  /* Psychology / Self-Development */
+  { "img": "https://placehold.co/200x320", "autor": "Peter Hollins", "titulo": "Neuro-discipline", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Darius Foroux", "titulo": "Focus on what matters", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Joseph Nguyen", "titulo": "Don't believe everything you think", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Control your emotions", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Mental models", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Take nothing personally", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "The art of being alone", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Morgan Housel", "titulo": "The psychology of money", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Maxwell Maltz", "titulo": "Psycho-cybernetics", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Robert Greene", "titulo": "The laws of human nature", "estado": "⏳", "genero": "Psychology / Self-Development", "notas": "" },
 
-  /* Matemáticas */
-  { "img": "https://placehold.co/200x320", "autor": "Steven Strogatz", "titulo": "The joy of x", "estado": "⏳", "genero": "Matemáticas", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Daniel J. Velleman", "titulo": "How to prove it", "estado": "⏳", "genero": "Matemáticas", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Terence Tao", "titulo": "Six math essentials", "estado": "⏳", "genero": "Matemáticas", "notas": "MUST READ" },
+  /* Mathematics */
+  { "img": "https://placehold.co/200x320", "autor": "Steven Strogatz", "titulo": "The joy of x", "estado": "⏳", "genero": "Mathematics", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Daniel J. Velleman", "titulo": "How to prove it", "estado": "⏳", "genero": "Mathematics", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Terence Tao", "titulo": "Six math essentials", "estado": "⏳", "genero": "Mathematics", "notas": "MUST READ" },
 
-  /* Física */
-  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "The theoretical minimum: what you need to know to start doing physics (Vol. 1: Classical mechanics)", "estado": "⏳", "genero": "Física", "ano": 2013, "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "Quantum mechanics: the theoretical minimum (Vol. 2)", "estado": "⏳", "genero": "Física", "ano": 2014, "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "Special relativity and classical field theory: the theoretical minimum (Vol. 3)", "estado": "⏳", "genero": "Física", "ano": 2017, "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "General relativity: the theoretical minimum (Vol. 4)", "estado": "⏳", "genero": "Física", "ano": 2023, "notas": "" },
+  /* Physics */
+  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "The theoretical minimum: what you need to know to start doing physics (Vol. 1: Classical mechanics)", "estado": "⏳", "genero": "Physics", "ano": 2013, "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "Quantum mechanics: the theoretical minimum (Vol. 2)", "estado": "⏳", "genero": "Physics", "ano": 2014, "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "Special relativity and classical field theory: the theoretical minimum (Vol. 3)", "estado": "⏳", "genero": "Physics", "ano": 2017, "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Leonard Susskind", "titulo": "General relativity: the theoretical minimum (Vol. 4)", "estado": "⏳", "genero": "Physics", "ano": 2023, "notas": "" },
 
-  /* Datos / IA */
-  { "img": "https://placehold.co/200x320", "autor": "Martin Kleppmann", "titulo": "Designing data-intensive applications", "estado": "⏳", "genero": "Datos / IA", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Marco Tranquillin", "titulo": "Architecting data and machine learning platforms", "estado": "⏳", "genero": "Datos / IA", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Chip Huyen", "titulo": "AI engineering", "estado": "⏳", "genero": "Datos / IA", "notas": "Building real products on foundation models (evals, RAG, agents, fine-tuning)" },
+  /* Data / AI */
+  { "img": "https://placehold.co/200x320", "autor": "Martin Kleppmann", "titulo": "Designing data-intensive applications", "estado": "⏳", "genero": "Data / AI", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Marco Tranquillin", "titulo": "Architecting data and machine learning platforms", "estado": "⏳", "genero": "Data / AI", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Chip Huyen", "titulo": "AI engineering", "estado": "⏳", "genero": "Data / AI", "notas": "Building real products on foundation models (evals, RAG, agents, fine-tuning)" },
 
-  /* Por clasificar */
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "The ark", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Seesaw monster", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Rob Nelson", "titulo": "Made a monster", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Yeager", "titulo": "Negative space", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Stockton", "titulo": "Pink neon", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Elsby", "titulo": "Violent faculties", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Saving Noah Berry", "estado": "⏳", "genero": "Por clasificar", "notas": "" },
-  { "img": "https://placehold.co/200x320", "autor": "Por completar", "titulo": "Unspeakable lies", "estado": "⏳", "genero": "Por clasificar", "notas": "" }
+  /* Unclassified */
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "The ark", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Seesaw monster", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Rob Nelson", "titulo": "Made a monster", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Yeager", "titulo": "Negative space", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Stockton", "titulo": "Pink neon", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "Elsby", "titulo": "Violent faculties", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Saving Noah Berry", "estado": "⏳", "genero": "Unclassified", "notas": "" },
+  { "img": "https://placehold.co/200x320", "autor": "To be completed", "titulo": "Unspeakable lies", "estado": "⏳", "genero": "Unclassified", "notas": "" }
 ];
 
 
-const statusClassMap = {
-  "✅": "status-leido",
-  "📖": "status-leyendo",
-  "⏳": "status-noleido"
-};
 const statusLabelMap = {
-  "✅": "Leído",
-  "📖": "Leyendo",
-  "⏳": "No leído"
+  "✅": "Read",
+  "📖": "Reading",
+  "⏳": "Unread"
 };
 
 function displayAno(b){
   if (b.ano_texto) return b.ano_texto;
   return (b.ano === undefined || b.ano === null) ? '—' : String(b.ano);
-}
-
-function tfdmsBar(score) {
-  if (score === undefined || score === null) return '—';
-  const colors = ['#e9ecef','#e9ecef','#dee2e6','#ced4da','#adb5bd','#f4a261','#e76f51','#e63946','#c1121f','#780000','#3d0000'];
-  const s = score || 0;
-  return '<span style="display:inline-flex;align-items:center;gap:6px;">' +
-    '<span style="display:inline-block;width:' + (s*16) + 'px;height:10px;border-radius:4px;background:' + colors[s] + ';transition:width 0.3s;"></span>' +
-    '<span style="font-weight:600;font-size:0.85rem;color:' + colors[s] + '">' + s + '</span>' +
-    '</span>';
 }
 
 /* Separates a leading run of ⭐ from the rest of `notas`,
@@ -1720,26 +1480,6 @@ function starString(n){
   return n > 0 ? '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n)) : '';
 }
 
-/* Strips accents and returns the uppercase first letter of a name,
-   so "Éire" and "Érase" both index under "E". */
-function firstLetter(str){
-  return (str || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim()
-    .charAt(0)
-    .toUpperCase();
-}
-
-function slugify(str){
-  return (str || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
 /* Small deterministic hash, used to give each spine a stable
    (but varied) height and color without needing extra data fields. */
 function hashCode(str){
@@ -1750,86 +1490,6 @@ function hashCode(str){
   return Math.abs(h);
 }
 
-/* Groups an array of books by author, preserving/using the given order. */
-function groupByAuthor(list){
-  const map = new Map();
-  list.forEach(b => {
-    if (!map.has(b.autor)) map.set(b.autor, []);
-    map.get(b.autor).push(b);
-  });
-  return map;
-}
-
-/* =========================================================
-   TABLE VIEW — nested/grouped by author using rowspan
-   ========================================================= */
-let currentSort = { field: 'autor', dir: 'asc', authorDir: 'asc' };
-
-function compareValues(a, b, field, type){
-  let valA, valB;
-  if (type === 'number') {
-    valA = a[field] !== undefined ? Number(a[field]) : 0;
-    valB = b[field] !== undefined ? Number(b[field]) : 0;
-  } else {
-    valA = (a[field] || '').toLowerCase();
-    valB = (b[field] || '').toLowerCase();
-  }
-  if (valA < valB) return -1;
-  if (valA > valB) return 1;
-  return 0;
-}
-
-function renderTable(){
-  const tbody = document.querySelector('#bookTable tbody');
-  tbody.innerHTML = '';
-
-  // group first, always by author
-  const groups = groupByAuthor(books);
-  let authorNames = [...groups.keys()];
-
-  // order the groups themselves
-  authorNames.sort((a, b) => {
-    const cmp = a.toLowerCase() < b.toLowerCase() ? -1 : (a.toLowerCase() > b.toLowerCase() ? 1 : 0);
-    return currentSort.authorDir === 'asc' ? cmp : -cmp;
-  });
-
-  authorNames.forEach(author => {
-    const groupBooks = [...groups.get(author)];
-    // sort books inside the group by whichever column is active (unless it's the author column itself)
-    if (currentSort.field !== 'autor') {
-      const th = document.querySelector('th[data-field="' + currentSort.field + '"]');
-      const type = th ? th.dataset.type : 'text';
-      groupBooks.sort((a, b) => {
-        const cmp = compareValues(a, b, currentSort.field, type);
-        return currentSort.dir === 'asc' ? cmp : -cmp;
-      });
-    }
-
-    groupBooks.forEach((b, idx) => {
-      const tr = document.createElement('tr');
-      if (idx === 0) tr.classList.add('group-start');
-      const cls = statusClassMap[b.estado] || '';
-
-      let rowHtml = '';
-      if (idx === 0) {
-        rowHtml += '<td class="author" rowspan="' + groupBooks.length + '">' + author + '</td>';
-      }
-      rowHtml +=
-        '<td>' + b.titulo + '</td>' +
-        '<td class="' + cls + '">' + b.estado + '</td>' +
-        '<td>' + b.genero + '</td>' +
-        '<td>' + displayAno(b) + '</td>' +
-        '<td>' + (b.paginas || '—') + '</td>' +
-        '<td>' + tfdmsBar(b.tfdms) + '</td>' +
-        '<td class="notas">' + (b.notas || '') + '</td>';
-      tr.innerHTML = rowHtml;
-      tbody.appendChild(tr);
-    });
-  });
-
-  renderSubtitle();
-}
-
 function renderSubtitle(){
   const leidos = books.filter(b => b.estado === '✅');
   const porLeer = books.filter(b => b.estado === '⏳' || b.estado === '📖');
@@ -1837,185 +1497,52 @@ function renderSubtitle(){
   const paginasPorLeer = porLeer.reduce((s, b) => s + (b.paginas || 0), 0);
   const numAutores = new Set(books.map(b => b.autor)).size;
   document.getElementById('subtitle').innerHTML = '';
-  document.getElementById('subtitle').innerHTML += '<p>' +  books.length + ' libros de ' + numAutores + ' autores' + '</p>';
-  document.getElementById('subtitle').innerHTML += '<p>' + '✅ ' + leidos.length + ' leídos <span style="color:#1a7f37;font-weight:600">(' + (Math.round(paginasLeidas/10)*10).toLocaleString() + ' págs.)</span>' +
+  document.getElementById('subtitle').innerHTML += '<p>' +  books.length + ' books by ' + numAutores + ' authors' + '</p>';
+  document.getElementById('subtitle').innerHTML += '<p>' + '✅ ' + leidos.length + ' read <span style="color:#1a7f37;font-weight:600">(' + (Math.round(paginasLeidas/10)*10).toLocaleString() + ' pages)</span>' +
     ' &nbsp;·&nbsp; ' +
-    '⏳ ' + porLeer.length + ' por leer <span style="color:#6b7280;font-weight:600">(' + (Math.round(paginasPorLeer/10)*10).toLocaleString() + ' págs.)</span>' + '</p>'
-}
-
-document.querySelectorAll('#bookTable th').forEach(th => {
-  th.addEventListener('click', () => {
-    const field = th.dataset.field;
-
-    if (field === 'autor') {
-      currentSort.authorDir = currentSort.field === 'autor' && currentSort.authorDir === 'asc' ? 'desc' : 'asc';
-      currentSort.field = 'autor';
-    } else {
-      currentSort.dir = currentSort.field === field && currentSort.dir === 'asc' ? 'desc' : 'asc';
-      currentSort.field = field;
-    }
-
-    document.querySelectorAll('#bookTable th').forEach(h => {
-      h.classList.remove('sorted-asc', 'sorted-desc');
-      h.querySelector('.arrow').textContent = '⇕';
-    });
-    const dirUsed = field === 'autor' ? currentSort.authorDir : currentSort.dir;
-    th.classList.add(dirUsed === 'asc' ? 'sorted-asc' : 'sorted-desc');
-    th.querySelector('.arrow').textContent = dirUsed === 'asc' ? '↑' : '↓';
-
-    renderTable();
-  });
-});
-
-/* =========================================================
-   GALLERY VIEW — cards grouped by author, click for review
-   ========================================================= */
-function renderGallery(){
-  const wrap = document.getElementById('galleryWrap');
-  wrap.innerHTML = '';
-
-  const groups = groupByAuthor(books);
-  const authorNames = [...groups.keys()].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-
-  authorNames.forEach(author => {
-    const groupBooks = groups.get(author);
-
-    const section = document.createElement('div');
-    section.className = 'author-group';
-    section.id = 'author-' + slugify(author);
-    section.dataset.letter = firstLetter(author);
-
-    const heading = document.createElement('div');
-    heading.className = 'author-heading';
-    heading.innerHTML = '<h2>' + author + '</h2><span class="count">' +
-      groupBooks.length + (groupBooks.length === 1 ? ' libro' : ' libros') + '</span>';
-    section.appendChild(heading);
-
-    const grid = document.createElement('div');
-    grid.className = 'card-grid';
-
-    groupBooks.forEach(b => {
-      const { stars } = parseNotas(b.notas);
-      const card = document.createElement('div');
-      card.className = 'book-card';
-      card.innerHTML =
-        '<img class="cover" src="' + (b.img || '') + '" alt="' + b.titulo + '" loading="lazy" ' +
-          'onerror="this.style.opacity=0.3;">' +
-        '<div class="info">' +
-          '<span class="status-badge">' + b.estado + ' ' + statusLabelMap[b.estado] + '</span>' +
-          '<div class="title">' + b.titulo + '</div>' +
-          (stars > 0
-            ? '<div class="stars">' + starString(stars) + '</div>'
-            : '<div class="stars empty">Sin valorar</div>') +
-        '</div>';
-      card.addEventListener('click', () => openModal(b));
-      grid.appendChild(card);
-    });
-
-    section.appendChild(grid);
-    wrap.appendChild(section);
-  });
-
-  buildAZNav();
-  setupScrollSpy();
-}
-
-/* =========================================================
-   A–Z SCROLLSPY
-   ========================================================= */
-let azObserver = null;
-
-function buildAZNav(){
-  const nav = document.getElementById('azNav');
-  nav.innerHTML = '';
-  const present = new Set(
-    [...document.querySelectorAll('.author-group')].map(sec => sec.dataset.letter)
-  );
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
-  letters.forEach(letter => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = letter;
-    btn.dataset.letter = letter;
-    if (!present.has(letter)) {
-      btn.classList.add('disabled');
-    } else {
-      btn.addEventListener('click', () => scrollToLetter(letter));
-    }
-    nav.appendChild(btn);
-  });
-}
-
-function scrollToLetter(letter){
-  const target = document.querySelector('.author-group[data-letter="' + letter + '"]');
-  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function highlightLetter(letter){
-  document.querySelectorAll('.az-nav button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.letter === letter);
-  });
-}
-
-function setupScrollSpy(){
-  if (azObserver) azObserver.disconnect();
-  const sections = document.querySelectorAll('.author-group');
-  if (!sections.length) return;
-
-  azObserver = new IntersectionObserver((entries) => {
-    const visible = entries.filter(e => e.isIntersecting);
-    if (!visible.length) return;
-    visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-    highlightLetter(visible[0].target.dataset.letter);
-  }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
-
-  sections.forEach(sec => azObserver.observe(sec));
-
-  // highlight the first available letter immediately, before any scrolling happens
-  highlightLetter(sections[0].dataset.letter);
+    '⏳ ' + porLeer.length + ' to read <span style="color:#6b7280;font-weight:600">(' + (Math.round(paginasPorLeer/10)*10).toLocaleString() + ' pages)</span>' + '</p>'
 }
 
 /* =========================================================
    LIBRARY VIEW — front-facing covers in a CSS grid, grouped by
-   category (género), authors A→Z inside each category, with filters.
+   category (genre), authors A→Z inside each category, with filters.
    ========================================================= */
 
 /* Order in which categories appear. Anything not listed goes after these. */
 const CATEGORY_ORDER = [
-  'Horror', 'Horror psicológico', 'Thriller psicológico / Horror',
-  'Thriller psicológico', 'Thriller', 'Novela policíaca', 'Noir sureño',
-  'Distopía', 'Ciencia ficción', 'Realismo mágico',
-  'Novela literaria / Drama', 'Novela filosófica', 'Ficción psicológica',
-  'Comedia satírica',
-  'Filosofía / Ensayo', 'No ficción', 'Psicología / Desarrollo personal',
-  'Matemáticas', 'Física', 'Datos / IA',
-  'Por clasificar'
+  'Horror', 'Psychological Horror', 'Psychological Thriller / Horror',
+  'Psychological Thriller', 'Thriller', 'Crime Novel', 'Southern Noir',
+  'Dystopia', 'Science Fiction', 'Magical Realism',
+  'Literary Fiction / Drama', 'Philosophical Novel', 'Psychological Fiction',
+  'Satirical Comedy',
+  'Philosophy / Essay', 'Non-Fiction', 'Psychology / Self-Development',
+  'Mathematics', 'Physics', 'Data / AI',
+  'Unclassified'
 ];
 
 /* One [light, dark] gradient pair per category (used for covers + headings). */
 const CATEGORY_COLORS = {
   'Horror':                          ['#8a2433', '#3f0f17'],
-  'Horror psicológico':              ['#74284f', '#341328'],
-  'Thriller psicológico / Horror':   ['#5a2f78', '#27163b'],
-  'Thriller psicológico':            ['#33478a', '#171f40'],
+  'Psychological Horror':              ['#74284f', '#341328'],
+  'Psychological Thriller / Horror':   ['#5a2f78', '#27163b'],
+  'Psychological Thriller':            ['#33478a', '#171f40'],
   'Thriller':                        ['#1f5a73', '#0d2b38'],
-  'Novela policíaca':                ['#66602a', '#2e2a12'],
-  'Noir sureño':                     ['#7a5224', '#3a250e'],
-  'Distopía':                        ['#35603f', '#16291b'],
-  'Ciencia ficción':                 ['#17707a', '#0a343a'],
-  'Realismo mágico':                 ['#9a6420', '#4d3009'],
-  'Novela literaria / Drama':        ['#78402c', '#38190f'],
-  'Novela filosófica':               ['#58405f', '#2a1d30'],
-  'Ficción psicológica':             ['#44505f', '#1f252e'],
-  'Comedia satírica':                ['#9a7820', '#4d3c0a'],
-  'Filosofía / Ensayo':              ['#2f5656', '#142626'],
-  'No ficción':                      ['#4a4a4a', '#1f1f1f'],
-  'Psicología / Desarrollo personal':['#69406a', '#2e1b2f'],
-  'Matemáticas':                     ['#2f56a0', '#142548'],
-  'Física':                          ['#4a3fa8', '#201b52'],
-  'Datos / IA':                      ['#2a7a64', '#123a2f'],
-  'Por clasificar':                  ['#666666', '#2b2b2b']
+  'Crime Novel':                ['#66602a', '#2e2a12'],
+  'Southern Noir':                     ['#7a5224', '#3a250e'],
+  'Dystopia':                        ['#35603f', '#16291b'],
+  'Science Fiction':                 ['#17707a', '#0a343a'],
+  'Magical Realism':                 ['#9a6420', '#4d3009'],
+  'Literary Fiction / Drama':        ['#78402c', '#38190f'],
+  'Philosophical Novel':               ['#58405f', '#2a1d30'],
+  'Psychological Fiction':             ['#44505f', '#1f252e'],
+  'Satirical Comedy':                ['#9a7820', '#4d3c0a'],
+  'Philosophy / Essay':              ['#2f5656', '#142626'],
+  'Non-Fiction':                      ['#4a4a4a', '#1f1f1f'],
+  'Psychology / Self-Development':['#69406a', '#2e1b2f'],
+  'Mathematics':                     ['#2f56a0', '#142548'],
+  'Physics':                          ['#4a3fa8', '#201b52'],
+  'Data / AI':                      ['#2a7a64', '#123a2f'],
+  'Unclassified':                  ['#666666', '#2b2b2b']
 };
 
 /* TF-DMS 0–9 on a dark cover: cool grey → hot red. */
@@ -2036,12 +1563,12 @@ function catColors(cat){
 function orderedCategories(list){
   const set = new Set(list.map(b => b.genero));
   const rank = c => { const i = CATEGORY_ORDER.indexOf(c); return i < 0 ? 100 : i; };
-  return [...set].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'es'));
+  return [...set].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'en'));
 }
 
 function byAuthor(a, b){
-  return (a.autor || '').localeCompare(b.autor || '', 'es', { sensitivity: 'base' }) ||
-         (a.titulo || '').localeCompare(b.titulo || '', 'es', { sensitivity: 'base' });
+  return (a.autor || '').localeCompare(b.autor || '', 'en', { sensitivity: 'base' }) ||
+         (a.titulo || '').localeCompare(b.titulo || '', 'en', { sensitivity: 'base' });
 }
 
 function bookMatches(b){
@@ -2144,13 +1671,13 @@ function renderLibrary(){
 
   const visible = books.filter(bookMatches);
   document.getElementById('libCount').textContent =
-    visible.length + (visible.length === 1 ? ' libro' : ' libros') +
-    (visible.length !== books.length ? ' de ' + books.length : '');
+    visible.length + (visible.length === 1 ? ' book' : ' books') +
+    (visible.length !== books.length ? ' of ' + books.length : '');
 
   if (!visible.length) {
     const empty = document.createElement('div');
     empty.className = 'lib-empty';
-    empty.textContent = 'Ningún libro coincide con los filtros.';
+    empty.textContent = 'No books match the filters.';
     body.appendChild(empty);
     return;
   }
@@ -2172,8 +1699,8 @@ function renderLibrary(){
     h2.textContent = cat;
     const count = document.createElement('span');
     count.className = 'cat-count';
-    count.textContent = items.length + (items.length === 1 ? ' libro' : ' libros') +
-      (readCount ? ' · ' + readCount + ' ' + (readCount === 1 ? 'leído' : 'leídos') : '');
+    count.textContent = items.length + (items.length === 1 ? ' book' : ' books') +
+      (readCount ? ' · ' + readCount + ' ' + 'read' : '');
     head.appendChild(dot);
     head.appendChild(h2);
     head.appendChild(count);
@@ -2198,7 +1725,7 @@ function initLibrary(){
   // category dropdown (with totals)
   const allOpt = document.createElement('option');
   allOpt.value = 'all';
-  allOpt.textContent = 'Todas las categorías';
+  allOpt.textContent = 'All categories';
   catSel.appendChild(allOpt);
   orderedCategories(books).forEach(cat => {
     const o = document.createElement('option');
@@ -2257,7 +1784,7 @@ function openModal(b){
   document.getElementById('modalAuthor').textContent = b.autor;
   document.getElementById('modalMeta').innerHTML =
     '<span>' + displayAno(b) + '</span>' +
-    '<span>' + (b.paginas || '—') + ' págs.</span>' +
+    '<span>' + (b.paginas || '—') + ' pages</span>' +
     '<span>' + b.genero + '</span>' +
     '<span>' + b.estado + ' ' + statusLabelMap[b.estado] + '</span>' +
     '<span>TF-DMS ' + (b.tfdms ?? '—') + '</span>';
@@ -2277,26 +1804,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* =========================================================
-   TABS
-   ========================================================= */
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('view-' + btn.dataset.view).classList.add('active');
-
-    const azNav = document.getElementById('azNav');
-    azNav.classList.toggle('visible', btn.dataset.view === 'gallery');
-    if (btn.dataset.view === 'gallery') setupScrollSpy();
-  });
-});
-
-/* =========================================================
    INIT
    ========================================================= */
-renderTable();
-renderGallery();
+renderSubtitle();
 initLibrary();
 renderLibrary();
 </script>
